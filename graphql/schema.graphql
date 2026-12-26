@@ -32,6 +32,7 @@ type Actor {
     last_name: String!
     first_name: String!
     birthdate: String!
+    films: [Film!]! @belongsToMany
 }
 
 input LengthRange {
@@ -51,6 +52,10 @@ type Mutation {
     createCritic(input: CreateCriticInput! @spread): FilmStatistic!
         @guard
         @inject(context: "user.id", name: "user_id")
+    createActor(input: CreateActorInput! @spread): Actor!
+      @guard
+      @canModel(ability: "create")
+      @create
 }
 
 type FilmStatistic {
@@ -64,4 +69,21 @@ input CreateCriticInput {
     film_id: ID! @rules(apply: ["exists:films,id"])
     score: Float! @rules(apply: ["numeric", "between:0,100"])
     comment: String! @rules(apply: ["required", "max:1000"])
+}
+
+input CreateActorInput {
+    last_name: String! @rules(apply: ["required", "max:50"])
+    first_name: String! @rules(apply: ["required", "max:50"])
+    birthdate: String! @rules(apply: ["date"])
+    films: CreateActorFilmsBelongsToMany
+}
+
+input CreateActorFilmsBelongsToMany {
+    connect: [ID!] @rules(apply: ["exists:films,id"])
+    update: [UpdateFilmImageInput!]
+}
+
+input UpdateFilmImageInput {
+    id: ID! @rules(apply: ["exists:films,id"])
+    image: String! @rules(apply: ["required", "max:40"])
 }
