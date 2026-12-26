@@ -5,7 +5,8 @@ type Query {
       min_year: Int @where(operator: ">=", key: "release_year")
       length: LengthRange @whereBetween
     ): [Film!]! @paginate(defaultCount: 10, maxCount: 10)
-      me: User! @guard @auth
+    me: User! @guard @auth
+    myCritics: [Critic!]! @guard @whereAuth(relation: "user") @all
 }
 
 type Film {
