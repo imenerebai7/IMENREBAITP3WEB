@@ -1,5 +1,10 @@
 type Query {
     film(id: ID! @eq): Film @find
+    films(
+      keyword: String @scope(name: "keyword")
+      min_year: Int @where(operator: ">=", key: "release_year")
+      length: LengthRange @whereBetween
+    ): [Film!]! @paginate(defaultCount: 10, maxCount: 10)
 }
 
 type Film {
@@ -25,4 +30,9 @@ type Actor {
     last_name: String!
     first_name: String!
     birthdate: String!
+}
+
+input LengthRange {
+    min: Int!
+    max: Int!
 }

@@ -40,4 +40,16 @@ class Film extends Model
     {
         return $this->belongsToMany('App\Models\Actor');
     }
+
+    public function scopeKeyword($query, $keyword)
+    {
+        if (!$keyword) {
+            return $query;
+        }
+
+        return $query->where(function ($q) use ($keyword) {
+            $q->where('title', 'like', '%' . $keyword . '%')
+            ->orWhere('description', 'like', '%' . $keyword . '%');
+        });
+    }
 }
