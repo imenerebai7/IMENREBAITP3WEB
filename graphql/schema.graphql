@@ -10,6 +10,7 @@ type Film {
     length: Int!
     image: String!
     critics: [Critic!]! @hasMany
+    actors: [Actor!]! @belongsToMany
 }
 
 type Critic {
@@ -17,4 +18,11 @@ type Critic {
     score: Float!
     comment: String!
     film: Film! @belongsTo
+}
+
+type Actor {
+    id: ID!
+    last_name: String!
+    first_name: String!
+    birthdate: String!
 }
