@@ -46,3 +46,22 @@ type User {
     last_name: String!
     critics: [Critic!]! @hasMany
 }
+
+type Mutation {
+    createCritic(input: CreateCriticInput! @spread): FilmStatistic!
+        @guard
+        @inject(context: "user.id", name: "user_id")
+}
+
+type FilmStatistic {
+    id: ID!
+    average_score: Float!
+    votes: Int!
+    film: Film! @belongsTo
+}
+
+input CreateCriticInput {
+    film_id: ID! @rules(apply: ["exists:films,id"])
+    score: Float! @rules(apply: ["numeric", "between:0,100"])
+    comment: String! @rules(apply: ["required", "max:1000"])
+}
