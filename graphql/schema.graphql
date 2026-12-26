@@ -5,6 +5,7 @@ type Query {
       min_year: Int @where(operator: ">=", key: "release_year")
       length: LengthRange @whereBetween
     ): [Film!]! @paginate(defaultCount: 10, maxCount: 10)
+      me: User! @guard @auth
 }
 
 type Film {
@@ -35,4 +36,12 @@ type Actor {
 input LengthRange {
     min: Int!
     max: Int!
+}
+
+type User {
+    id: ID!
+    email: String!
+    first_name: String!
+    last_name: String!
+    critics: [Critic!]! @hasMany
 }
